@@ -2,6 +2,18 @@
 
 Using the URL analysis on the Emacs wiki to show the relationship between Title Keywords in websites and Description Phrases for each links.
 
+A readability score analyzes the sentence and vocabulary complexity of the language used in the website. For example, 7.0 means the website is written at a Grade 7 level, and 10.0 means the website is written at a professional level or above. 
+
+To generate a readability score, words in a website are parsed with BeautifulSoup and recursively parse through all links on a website with given depth. 
+
+It then randomly selects 20% of the words on the page.
+
+Using the textstat library in Python, I compute Flesch-Kincaid readability scores of the pages.  
+
+$206.835 - 1.015(\frac{total\ words}{total\ sentences}) - 84.6(\frac{total\ syllables}{total\ words})$
+
+Then, using natural language processing techniques and string manipulation. I utilized the nltk library to identify meaningful phrases and words. Filtering out unnecessary characters like punctuation and tockenize what look like keywords in the site.
+
 ```bash
 URL: https://orgmode.org/manual/Hyperlinks.html
 Title: Hyperlinks (The Org Manual)
@@ -77,8 +89,13 @@ Description Keywords: Next, specific, export, Text, OpenDocument, Index, command
 ----------------------------------------------------------------------------------------------------
 ```
 
- 
+To further view the relevance of the language used in the website. I created a network graph using matplotlib to visualize the connections between title keywords and description keywords. It explores how the keywords are related to each other.
 
-![larange-polynomial-graph](/home/cynfish/code-binary/pybinary/NLP-project/larange-polynomial-graph.png)
+![keyword-relations-graph](./title-key-word-graph.png)
 
-![](/home/cynfish/code-binary/pybinary/NLP-project/title-key-word-graph.png)
+Once the emac website’s keywords and title relationship are explored, I want to explore how similar these keywords are to each other using similarity ratios. Which requires scipy and numpy library. This method measures the cosine of the angle between two non-zero vectors in a multi-dimensional space, which in our case will be vectors represent each keywords. To visually represent the relationship between how often my chosen keyword “backlinks” are represented and connected to each other and how readable they are for the average user.
+
+![larange-polynomial-graph](./larange-polynomial-graph.png)
+
+
+
